@@ -1,0 +1,27 @@
+{
+  "name": "Mohamed pet",
+  "assets": {
+    "poses_dir": "poses",
+    "atlas": "pet-atlas.png",
+    "atlas_layout": "pet-atlas.json",
+    "cell_px": 240
+  },
+  "default": "idle",
+  "states": {
+    "session_start": { "hook": "SessionStart", "poses": ["welcome", "wave"] },
+    "prompt_received": { "hook": "UserPromptSubmit", "poses": ["thinking"] },
+    "working": { "hook": "PreToolUse", "poses": ["laptop-working", "laptop-sitting", "desk-working"] },
+    "reading_files": { "hook": "PreToolUse", "tools": ["Read", "Grep", "Glob"], "poses": ["reading"] },
+    "searching_web": { "hook": "PreToolUse", "tools": ["WebSearch", "WebFetch"], "poses": ["globe"] },
+    "running_command": { "hook": "PreToolUse", "tools": ["Bash"], "poses": ["run-1", "run-2"] },
+    "subagent": { "hook": "SubagentStop", "poses": ["walk-backpack"] },
+    "needs_you": { "hook": "Notification", "poses": ["point", "confused"] },
+    "tool_failed": { "hook": "PostToolUseFailure", "poses": ["frustrated", "facepalm"] },
+    "done": { "hook": "Stop", "poses": ["thumbs-up", "celebrate"] },
+    "big_win": { "hook": "Stop", "when": "long task or all tests pass", "poses": ["trophy", "cheer-jump"] },
+    "compacting": { "hook": "PreCompact", "poses": ["meditate"] },
+    "idle_5min": { "timer": 300, "poses": ["yawn"] },
+    "idle_15min": { "timer": 900, "poses": ["sleeping"] },
+    "session_end": { "hook": "SessionEnd", "poses": ["wave"] }
+  }
+}

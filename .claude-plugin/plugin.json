@@ -1,0 +1,10 @@
+{
+  "name": "mohamed-pet",
+  "version": "0.1.0",
+  "description": "A desktop pet that changes pose with what Claude is doing: a pane beside the chat and an always-on-top window.",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "author": {
+    "name": "Mohamed ElGamal"
+  }
+}
